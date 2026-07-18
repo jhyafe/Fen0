@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 新聞採寫 Agent 系統</title>
+  <meta name="description" content="AI 協同寫作空間：協助您從議題探討、大綱建構、草稿生成至文章潤飾，快速產出高品質的新聞報導。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ================= LEFT PANEL: AI CHAT WORKSPACE ================= -->
+    <section class="chat-panel">
+      <!-- Panel Header -->
+      <header class="panel-header">
+        <div class="panel-title">
+          <svg class="svg-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+          </svg>
+          <h2>AI 新聞寫作 Agent</h2>
+        </div>
+        <div class="panel-actions">
+          <!-- Active Mode Badge -->
+          <span class="mode-badge" id="activeModeBadge">模擬模式</span>
+          
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="切換深淺色主題">
+            <!-- Sun Icon (Light Mode) -->
+            <svg class="svg-icon sun-icon" style="display: none;" viewBox="0 0 24 24">
+              <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41z"/>
+            </svg>
+            <!-- Moon Icon (Dark Mode) -->
+            <svg class="svg-icon moon-icon" viewBox="0 0 24 24">
+              <path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10C2.2 6.8 6.4 2.5 11.7 2c.6-.1 1.2.4 1.1 1-.1.4-.4.8-.8 1-2.7 1.4-4.5 4.2-4.5 7.5 0 4.6 3.8 8.4 8.4 8.4 3.3 0 6.2-1.8 7.5-4.6.2-.4.6-.7 1-.8.6-.1 1.1.4 1 1-.6 5.2-4.9 9.4-10.1 9.5z"/>
+            </svg>
+          </button>
+          
+          <!-- API Configuration Button -->
+          <button class="btn btn-secondary btn-icon-only" id="openSettingsBtn" title="設定 Gemini API Key">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stepper Progress Tracker -->
+      <div class="stepper-container">
+        <div class="stepper-progress">
+          <div class="stepper-progress-fill" id="stepperProgressFill"></div>
+        </div>
+        <div class="step-node active" data-step="1">
+          <div class="step-circle">1</div>
+          <span class="step-label">設定討論</span>
+        </div>
+        <div class="step-node" data-step="2">
+          <div class="step-circle">2</div>
+          <span class="step-label">大綱確定</span>
+        </div>
+        <div class="step-node" data-step="3">
+          <div class="step-circle">3</div>
+          <span class="step-label">草稿生成</span>
+        </div>
+        <div class="step-node" data-step="4">
+          <div class="step-circle">4</div>
+          <span class="step-label">潤飾審查</span>
+        </div>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Initial AI greeting message -->
+        <div class="message ai">
+          <div class="message-sender">
+            <svg class="svg-icon" style="width:14px; height:14px;" viewBox="0 0 24 24">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>AI 採寫助理</span>
+          </div>
+          <div class="message-bubble">
+            <p>您好！我是您的 <strong>AI 新聞採寫助理</strong>。我將引導您逐步完成一篇高品質的新聞報導。</p>
+            <p><strong>第一步：討論報導設定</strong>。請告訴我您想撰寫的：<br>
+            1. <strong>報導主題 / 事件</strong><br>
+            2. <strong>預期字數限制</strong> (例如：600字、1200字)<br>
+            3. <strong>報導議題設定方向 / 觀點</strong> (例如：中立客觀報導、聚焦環保綠能的產業觀點)</p>
+            <p>請在下方輸入您的構想，或使用快速回覆按鈕挑選測試主題！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Prompts Area -->
+      <div class="quick-replies" id="quickReplies">
+        <button class="quick-reply-btn" data-input="我想寫一篇關於「AI 晶片技術最新突破」的新聞，大約 800 字，方向偏重對科技產業的影響。">📝 AI 晶片科技新聞</button>
+        <button class="quick-reply-btn" data-input="我要報導「南部登革熱防治進展」，字數 600 字左右，希望聚焦在社區參與和公衛數據。">衛教：登革熱防治</button>
+        <button class="quick-reply-btn" data-input="報導主題為「台北夏季綠色節能博覽會」，預計 1000 字，著重在永續生活科技的創新亮點。">🌱 永續博覽會</button>
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="chat-input-area">
+        <!-- Reset Button -->
+        <button class="btn btn-danger btn-icon-only" id="resetBtn" title="重設寫作階段與對話">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+          </svg>
+        </button>
+
+        <!-- Message Input -->
+        <div class="textarea-wrapper">
+          <textarea class="chat-input" id="chatInput" placeholder="輸入訊息以和 AI 討論..." rows="1"></textarea>
+        </div>
+
+        <!-- Send Button -->
+        <button class="btn btn-primary btn-icon-only" id="sendBtn" title="傳送訊息">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    
+    <!-- ================= RIGHT PANEL: REPORT VIEW ================= -->
+    <section class="report-panel">
+      <!-- Panel Header -->
+      <header class="panel-header">
+        <div class="panel-title">
+          <svg class="svg-icon" style="color: var(--accent-primary);" viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          <h2>報導呈現區</h2>
+        </div>
+        
+        <!-- Toggle & Action buttons -->
+        <div class="panel-actions">
+          <div class="report-view-toggle">
+            <div class="toggle-tab active" id="btnPreviewMode">預覽模式</div>
+            <div class="toggle-tab" id="btnEditMode">編輯源碼</div>
+          </div>
+          
+          <!-- Copy Markdown -->
+          <button class="btn btn-secondary btn-icon-only" id="btnCopyMD" title="複製 Markdown">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+          
+          <!-- Export .md -->
+          <button class="btn btn-secondary btn-icon-only" id="btnExportMD" title="下載 .md 檔">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+            </svg>
+          </button>
+
+          <!-- Export PDF / Print -->
+          <button class="btn btn-secondary btn-icon-only" id="btnPrintPDF" title="匯出成 PDF / 列印">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+              <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Article Metadata Status Bar -->
+      <div class="report-meta-bar" id="reportMetaBar">
+        <span class="meta-item"><strong>主題:</strong> <span id="metaTopic">尚未設定</span></span>
+        <span class="meta-item"><strong>長度:</strong> <span id="metaCurrentLength">0</span> / <span id="metaTargetLength">--</span> 字</span>
+        <span class="meta-item"><strong>議題方向:</strong> <span id="metaAngle">尚未設定</span></span>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="report-content-wrapper" id="reportContentWrapper">
+        
+        <!-- Editable Title Container -->
+        <div class="report-title-container">
+          <h1 class="report-title-display" id="reportTitle" contenteditable="true" placeholder="未命名新聞報導"></h1>
+        </div>
+
+        <!-- Markdown Body or Editor -->
+        <div class="report-body-container">
+          <!-- Rendered Markdown view -->
+          <div class="markdown-body" id="reportPreview">
+            <!-- Dynamically populated -->
+            <p style="color:var(--text-dim); font-style:italic;">目前尚無報導內容。請與左側 AI 助理討論以開始寫作！</p>
+          </div>
+          <!-- Textarea for direct editing of raw markdown source -->
+          <textarea class="raw-editor" id="reportRawEditor" placeholder="在此處編輯 Markdown 格式的報導內文..."></textarea>
+        </div>
+
+        <!-- Reference Materials / Sources -->
+        <div class="references-container">
+          <div class="references-header">
+            <svg class="svg-icon" style="color: var(--accent-primary); width: 18px; height: 18px;" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>參考資料來源</span>
+          </div>
+          <ul class="references-list" id="referencesList">
+            <!-- Dynamically populated reference items -->
+          </ul>
+          
+          <!-- Add reference container -->
+          <div class="ref-add-container">
+            <input type="text" class="ref-input" id="newRefInput" placeholder="請輸入參考 URL 連結或文獻來源說明...">
+            <button class="btn btn-secondary" id="btnAddRef" style="padding: 6px 14px; font-size: 0.8rem; border-radius: var(--border-radius-sm);">新增來源</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= SETTINGS DIALOG (MODAL) ================= -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3>Gemini API 設定</h3>
+        <button class="theme-toggle-btn" id="closeSettingsBtn" title="關閉彈出視窗">
+          <svg class="svg-icon" viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </header>
+      
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.4;">
+          設定您的 Google Gemini API Key 以啟用真實 AI 寫作助手。若未設定，系統將預設使用智能模擬模式（Offline Mode）。
+        </p>
+        
+        <div class="form-group">
+          <label for="apiKeyInput">Gemini API Key</label>
+          <input type="password" class="form-input" id="apiKeyInput" placeholder="AIzaSy...">
+        </div>
+
+        <div class="form-group">
+          <label for="modelSelect">模型選擇</label>
+          <select class="form-input" id="modelSelect" style="background-image: none; cursor: pointer;">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (最新卓越速度型模型)</option>
+            <option value="gemini-2.0-flash" selected>Gemini 2.0 Flash (高速且品質優異)</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash (經典穩定版本)</option>
+            <option value="gemini-1.5-pro">Gemini 1.5 Pro (深度邏輯與寫作模型)</option>
+          </select>
+        </div>
+        
+        <p style="font-size: 0.8rem; color: var(--text-dim);">
+          * API Key 將僅安全保存在您本機瀏覽器的 LocalStorage 中，不會上傳至任何第三方伺服器。
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelSettingsBtn">取消</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
